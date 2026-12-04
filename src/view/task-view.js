@@ -16,20 +16,24 @@ export default class TaskView extends ComponentView {
     this._onEditButtonClick = this._onEditButtonClick.bind(this);
   }
 
+  get onEdit() {
+    return this._onEdit;
+  }
+
   set onEdit(fn) {
     this._onEdit = fn;
   }
 
   _onEditButtonClick() {
-    return typeof this._onEdit === `function` && this._onEdit();
+    return typeof this._onEdit === 'function' && this._onEdit();
   }
 
   bind() {
-    this._element.querySelector(`.card__btn--edit`).addEventListener(`click`, this._onEditButtonClick);
+    this._element.querySelector('.card__btn--edit').addEventListener('click', this._onEditButtonClick);
   }
 
   unbind() {
-    this._element.querySelector(`.card__btn--edit`).removeEventListener(`click`, this._onEditButtonClick);
+    this._element.querySelector('.card__btn--edit').removeEventListener('click', this._onEditButtonClick);
   }
 
   update(data) {
@@ -46,7 +50,7 @@ export default class TaskView extends ComponentView {
 
   get template() {
     return `\
-    <article class="card card--${this._color} ${this._isRepeated() ? `card--repeat` : ``}">
+    <article class="card card--${this._color} ${this._isRepeated() ? 'card--repeat' : ''}">
       <div class="card__inner">
         <div class="card__control">
           <button type="button" class="card__btn card__btn--edit">
@@ -80,8 +84,8 @@ export default class TaskView extends ComponentView {
         <div class="card__settings">
           <div class="card__details">
             <div class="card__dates">
-              <span class="card__date">${moment(this._dueDate).format(`DD MMMM`)}</span>
-              <span class="card__date">${moment(this._dueDate).format(`h:mm a`)}</span>
+              <span class="card__date">${moment(this._dueDate).format('DD MMMM')}</span>
+              <span class="card__date">${moment(this._dueDate).format('h:mm a')}</span>
             </div>
             <div class="card__hashtag">
               <div class="card__hashtag-list">
@@ -91,7 +95,7 @@ export default class TaskView extends ComponentView {
                       #${tag}
                     </button>
                   </span>
-                `.trim()).join(``)}
+                `.trim()).join('')}
               </div>
             </div>
           </div>

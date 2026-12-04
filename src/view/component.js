@@ -4,7 +4,7 @@ export default class ComponentView {
 
   constructor() {
     if (new.target === ComponentView) {
-      throw new Error(`Can't instantiate ComponentView, only concrete one.`);
+      throw new Error('Can\'t instantiate ComponentView, only concrete one.');
     }
 
     this._element = null;
@@ -16,7 +16,7 @@ export default class ComponentView {
   }
 
   get template() {
-    throw new Error(`Template method should be implemented`);
+    throw new Error('Template method should be implemented');
   }
 
   render() {

@@ -5,25 +5,11 @@ import {filterTasks} from '../utils';
 import {provider} from '../main';
 
 
-const filtersContainer = document.querySelector(`.main__filter`);
-const tasksContainer = document.querySelector(`.board__tasks`);
-
-export const renderFilters = (filters, tasks) => {
-  filtersContainer.innerHTML = ``;
-
-  filters.forEach((filter) => {
-    const filterComponent = new FilterView(filter);
-    filtersContainer.appendChild(filterComponent.render());
-
-    filterComponent.onFilter = () => {
-      const filteredTasks = filterTasks(tasks, filterComponent.name);
-      renderTasks(filteredTasks);
-    };
-  });
-};
+const filtersContainer = document.querySelector('.main__filter');
+const tasksContainer = document.querySelector('.board__tasks');
 
 export const renderTasks = (tasks) => {
-  tasksContainer.innerHTML = ``;
+  tasksContainer.innerHTML = '';
 
   tasks.forEach((task) => {
     const taskComponent = new TaskView(task);
@@ -44,8 +30,8 @@ export const renderTasks = (tasks) => {
       task.repeatingDays = newObject.repeatingDays;
       task.dueDate = newObject.dueDate;
 
-      taskEditComponent.block(`save`);
-      taskEditComponent.changeBorderColor(`#000000`);
+      taskEditComponent.block('save');
+      taskEditComponent.changeBorderColor('#000000');
 
       provider.updateTask({id: task.id, data: task.toRAW()})
         .then((newTask) => {
@@ -58,21 +44,35 @@ export const renderTasks = (tasks) => {
         .catch(() => {
           taskEditComponent.shake();
           taskEditComponent.unblock();
-          taskEditComponent.changeBorderColor(`red`);
+          taskEditComponent.changeBorderColor('red');
         });
     };
 
     taskEditComponent.onDelete = (id) => {
       taskEditComponent.block();
-      taskEditComponent.changeBorderColor(`#000000`);
+      taskEditComponent.changeBorderColor('#000000');
 
       provider.deleteTask(id)
         .then(taskEditComponent.unrender())
         .catch(() => {
           taskEditComponent.shake();
           taskEditComponent.unblock();
-          taskEditComponent.changeBorderColor(`red`);
+          taskEditComponent.changeBorderColor('red');
         });
+    };
+  });
+};
+
+export const renderFilters = (filters, tasks) => {
+  filtersContainer.innerHTML = '';
+
+  filters.forEach((filter) => {
+    const filterComponent = new FilterView(filter);
+    filtersContainer.appendChild(filterComponent.render());
+
+    filterComponent.onFilter = () => {
+      const filteredTasks = filterTasks(tasks, filterComponent.name);
+      renderTasks(filteredTasks);
     };
   });
 };

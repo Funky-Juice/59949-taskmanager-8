@@ -10,7 +10,9 @@ module.exports = {
   },
   devtool: `source-map`,
   devServer: {
-    contentBase: path.join(__dirname, `public`),
+    static: {
+      directory: path.join(__dirname, `public`)
+    },
     compress: true,
     port: 3000
   },

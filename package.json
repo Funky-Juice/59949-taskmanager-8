@@ -4,26 +4,26 @@
   "private": true,
   "description": "Личный проект «Менеджер задач» от HTML Academy",
   "scripts": {
-    "eslint": "eslint src/**/*.js",
+    "eslint": "eslint src",
     "test": "npm run eslint",
     "build": "webpack",
-    "start": "webpack-dev-server --open"
+    "start": "webpack serve --open"
   },
   "devDependencies": {
-    "eslint": "5.13.0",
-    "eslint-config-htmlacademy": "0.5.2",
-    "moment-locales-webpack-plugin": "^1.0.7",
-    "webpack": "4.29.6",
-    "webpack-cli": "3.2.3",
-    "webpack-dev-server": "3.2.1"
+    "eslint": "^10.0.0",
+    "eslint-config-htmlacademy": "^11.0.0",
+    "moment-locales-webpack-plugin": "1.2.0",
+    "webpack": "^5.0.0",
+    "webpack-cli": "^6.0.0",
+    "webpack-dev-server": "^5.0.0"
   },
   "engines": {
-    "node": "10"
+    "node": ">=24"
   },
   "dependencies": {
-    "chart.js": "2.8.0",
-    "chartjs-plugin-datalabels": "0.6.0",
-    "flatpickr": "4.5.7",
-    "moment": "2.24.0"
+    "chart.js": "2.9.4",
+    "chartjs-plugin-datalabels": "0.7.0",
+    "flatpickr": "^4.6.13",
+    "moment": "^2.30.1"
   }
 }

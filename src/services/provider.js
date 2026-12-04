@@ -21,16 +21,16 @@ export default class Provider {
   updateTask({id, data}) {
     if (this._isOnline()) {
       return this._api.updateTask({id, data})
-        .then((task) => {
-          this._store.setItem({key: task.id, item: task.toRAW()});
-          return task;
+        .then((updatedTask) => {
+          this._store.setItem({key: updatedTask.id, item: updatedTask.toRAW()});
+          return updatedTask;
         });
-    } else {
-      const task = data;
-      this._needSync = true;
-      this._store.setItem({key: task.id, item: task});
-      return Promise.resolve(TaskModel.parseTask(task));
     }
+    const task = data;
+    this._needSync = true;
+    this._store.setItem({key: task.id, item: task});
+    return Promise.resolve(TaskModel.parseTask(task));
+
   }
 
   createTask({task}) {
@@ -43,25 +43,25 @@ export default class Provider {
         .then(() => {
           this._store.removeItem({key: id});
         });
-    } else {
-      this._needSync = true;
-      this._store.removeItem({key: id});
-      return Promise.resolve(true);
     }
+    this._needSync = true;
+    this._store.removeItem({key: id});
+    return Promise.resolve(true);
+
   }
 
   getTasks() {
     if (this._isOnline()) {
       return this._api.getTasks()
-        .then((tasks) => {
-          tasks.map((it) => this._store.setItem({key: it.id, item: it.toRAW()}));
-          return tasks;
+        .then((loadedTasks) => {
+          loadedTasks.map((it) => this._store.setItem({key: it.id, item: it.toRAW()}));
+          return loadedTasks;
         });
-    } else {
-      const rawTasksMap = this._store.getAll();
-      const rawTasks = objectToArray(rawTasksMap);
-      const tasks = TaskModel.parseTasks(rawTasks);
-      return Promise.resolve(tasks);
     }
+    const rawTasksMap = this._store.getAll();
+    const rawTasks = objectToArray(rawTasksMap);
+    const tasks = TaskModel.parseTasks(rawTasks);
+    return Promise.resolve(tasks);
+
   }
 }

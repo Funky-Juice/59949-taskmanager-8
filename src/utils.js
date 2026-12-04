@@ -1,4 +1,6 @@
-export const moment = require(`moment`);
+import moment from 'moment';
+
+export {moment};
 
 export const getRandomValFromArr = (arr) => arr[Math.floor(Math.random() * arr.length)];
 
@@ -10,7 +12,7 @@ export const getRandomDate = (daysQty) => {
 };
 
 export const getRandomLengthArr = (arr, qty) => {
-  let newArr = [];
+  const newArr = [];
 
   for (let i = 0; i < arr.length; i++) {
     newArr.push(getRandomValFromArr(arr));
@@ -38,12 +40,10 @@ export const generateData = (template, objectsQty = 7) => {
   return dataList;
 };
 
-export const objectToArray = (object) => {
-  return Object.keys(object).map((id) => object[id]);
-};
+export const objectToArray = (object) => Object.keys(object).map((id) => object[id]);
 
 export const createElement = (template) => {
-  const elem = document.createElement(`div`);
+  const elem = document.createElement('div');
   elem.innerHTML = template;
 
   return elem.firstChild;
@@ -52,25 +52,25 @@ export const createElement = (template) => {
 export const filterTasks = (tasks, filterName) => {
 
   switch (filterName) {
-    case `all`:
+    case 'all':
       return tasks;
 
-    case `overdue`:
+    case 'overdue':
       return tasks.filter((it) => it.dueDate < Date.now());
 
-    case `today`:
-      return tasks.filter((it) => moment(it.dueDate).format(`YYYY-MM-DD`) === moment(Date.now()).format(`YYYY-MM-DD`));
+    case 'today':
+      return tasks.filter((it) => moment(it.dueDate).format('YYYY-MM-DD') === moment(Date.now()).format('YYYY-MM-DD'));
 
-    case `favorites`:
+    case 'favorites':
       return [];
 
-    case `repeating`:
+    case 'repeating':
       return tasks.filter((it) => [...Object.entries(it.repeatingDays)].some((rec) => rec[1]));
 
-    case `tags`:
+    case 'tags':
       return [];
 
-    case `archive`:
+    case 'archive':
       return [];
 
     default:
@@ -84,21 +84,19 @@ export const chartsDataAdapter = (tasks, datesRange) => {
   const colorsAmount = {};
 
 
-  const filteredTasks = tasks.filter((task) => {
-    return task.dueDate >= datesRange[0] && task.dueDate <= datesRange[1];
-  });
+  const filteredTasks = tasks.filter((task) => task.dueDate >= datesRange[0] && task.dueDate <= datesRange[1]);
 
   const daysArr = filteredTasks.map((task) => task.dueDate);
   daysArr.sort((a, b) => a - b);
 
   daysArr.forEach((day) => {
-    const date = moment(day).format(`DD MMM`);
+    const date = moment(day).format('DD MMM');
     daysAmount[date] = (daysAmount[date] || 0) + 1;
   });
 
 
   const tagsArr = [];
-  filteredTasks.map((task) => {
+  filteredTasks.forEach((task) => {
     task.tags.forEach((tag) => tagsArr.push(tag));
   });
 
@@ -116,6 +114,6 @@ export const chartsDataAdapter = (tasks, datesRange) => {
     days: daysAmount,
     tags: tagsAmount,
     colors: colorsAmount,
-    total: filteredTasks.length
+    total: filteredTasks.length,
   };
 };

@@ -6,25 +6,27 @@ import colorsChart from '../charts/colors-chart';
 import {chartsDataAdapter} from '../utils';
 import {tasksData} from '../main';
 
-const totalTasksElem = document.querySelector(`.statistic__task-found`);
+const totalTasksElem = document.querySelector('.statistic__task-found');
 
 const weekStart = moment().isoWeekday(1);
 const weekEnd = moment().isoWeekday(7);
 
-const calendar = flatpickr(`.statistic__period-input`, {
+const calendar = flatpickr('.statistic__period-input', {
   locale: {
-    rangeSeparator: ` — `
+    rangeSeparator: ' — ',
   },
-  mode: `range`,
+  mode: 'range',
   enableTime: false,
-  dateFormat: `j F`,
+  dateFormat: 'j F',
   defaultDate: [weekStart._d, weekEnd._d],
   onChange(selectedDates) {
     if (selectedDates.length === 2) {
+      // eslint-disable-next-line no-use-before-define
       destroyCharts();
+      // eslint-disable-next-line no-use-before-define
       renderCharts(selectedDates);
     }
-  }
+  },
 });
 
 
