@@ -1,52 +1,47 @@
-# Личный проект «Менеджер задач» [![Build status][travis-image]][travis-url]
+# Менеджер задач (UNFO. TASKMANAGER)
 
-* Студент: [Сергей Иншаков](https://up.htmlacademy.ru/ecmascript/8/user/59949).
-* Наставник: `Неизвестно`.
+Личный учебный проект с интенсива [HTML Academy](https://htmlacademy.ru) «[Профессиональный JavaScript, уровень 2](https://htmlacademy.ru/intensive/ecmascript)». Данные учебные: мок-API, без настоящего бэкенда.
 
----
+Студент: [Сергей Иншаков](https://up.htmlacademy.ru/ecmascript/8/user/59949).
 
-_Не удаляйте и не изменяйте папки и файлы:_
-_`.editorconfig`, `.gitattributes`, `.gitignore`, `.travis.yml`, `package.json`._
+![Доска задач](docs/main-screen.png)
 
----
+## Требования
 
-### Памятка
+**Node.js 24 или новее** (`engines.node`: `>=24` в `package.json`).
 
-#### 1. Зарегистрируйтесь на Гитхабе
-
-Если у вас ещё нет аккаунта на [github.com](https://github.com/join), скорее зарегистрируйтесь.
-
-#### 2. Создайте форк
-
-Откройте репозиторий и нажмите кнопку «Fork» в правом верхнем углу. Репозиторий из Академии будет скопирован в ваш аккаунт.
-
-<img width="769" alt="Press 'Fork'" src="https://cloud.githubusercontent.com/assets/259739/20264045/a1ddbf40-aa7a-11e6-9a1a-724a1c0123c8.png">
-
-Получится вот так:
-
-<img width="769" alt="Forked" src="https://cloud.githubusercontent.com/assets/259739/20264122/f63219a6-aa7a-11e6-945a-89818fc7c014.png">
-
-#### 3. Клонируйте репозиторий на свой компьютер
-
-Будьте внимательны: нужно клонировать свой репозиторий (форк), а не репозиторий Академии. Также обратите внимание, что клонировать репозиторий нужно через SSH, а не через HTTPS. Нажмите зелёную кнопку в правой части экрана, чтобы скопировать SSH-адрес вашего репозитория:
-
-<img width="769" alt="SSH" src="https://cloud.githubusercontent.com/assets/259739/20264180/42704126-aa7b-11e6-9ab4-73372b812a53.png">
-
-Клонировать репозиторий можно так:
+## Запуск
 
 ```
-git clone SSH-адрес_вашего_форка
+npm install
+npm start
 ```
 
-Команда клонирует репозиторий на ваш компьютер и подготовит всё необходимое для старта работы.
+`npm start` поднимает webpack-dev-server на порту 3000: [http://localhost:3000](http://localhost:3000).
 
-#### 4. Начинайте обучение!
+- `npm run build` — сборка `bundle.js` в `public`.
+- `npm test` — проверка `src` через ESLint.
 
----
+## Функционал
 
-<a href="https://htmlacademy.ru/intensive/ecmascript"><img align="left" width="50" height="50" title="HTML Academy" src="https://up.htmlacademy.ru/static/img/intensive/ecmascript/logo-for-github.svg"></a>
+- Доска карточек: название, срок, теги, цвет, дни повтора.
+- Фильтры: все, просроченные, на сегодня, повторяющиеся.
+- Редактирование и удаление через `src/services/provider.js` и мок-API.
+- Офлайн: кэш задач в `localStorage`, в заголовке вкладки пометка `[OFFLINE]`, синхронизация при возврате сети.
+- Экран статистики: диаграммы по дням, тегам и цветам (Chart.js) за выбранный период (flatpickr).
 
-Репозиторий создан для обучения на интенсивном онлайн‑курсе «[Профессиональный JavaScript, уровень 2](https://htmlacademy.ru/intensive/ecmascript)» от [HTML Academy](https://htmlacademy.ru).
+## Что в интерфейсе не работает
 
-[travis-image]: https://travis-ci.com/htmlacademy-ecmascript/59949-taskmanager-8.svg?branch=master
-[travis-url]: https://travis-ci.com/htmlacademy-ecmascript/59949-taskmanager-8
+Эти элементы есть в разметке, но клик ничего не делает:
+
+- пункты меню **ADD NEW TASK** и **SEARCH** (`src/menu.js` вешает события только на TASKS и STATISTIC); поле поиска и блок результатов остаются скрытыми;
+- кнопка **load more**;
+- на карточке и в форме редактирования: **archive** и **favorites** (у favorites ещё класс `card__btn--disabled`);
+- хештеги на карточке просмотра;
+- в форме редактирования: удаление хештега, поле «Type new hashtag here», выбор картинки (`card__img-input`).
+
+Эти фильтры кликаются, но список всегда пустой: в `src/utils.js` `filterTasks` для них возвращает `[]`.
+
+- **favorites**, **tags**, **archive**.
+
+Рабочие фильтры в том же списке: all, overdue, today, repeating.
