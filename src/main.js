@@ -1,19 +1,16 @@
 import {renderFilters, renderTasks} from './screen/tasks-screen';
 import {filtersList} from './data/data';
 import Provider from './services/provider';
-import Api from './services/api';
+import MockApi from './services/mock-api';
 import Store from './services/store';
 import './menu';
 
 const messageContainer = document.querySelector('.board__no-tasks');
 const tasksContainer = document.querySelector('.board__tasks');
 
-
-const AUTHORIZATION = `Basic dXNlckBwYXNzd29yZAo=${Math.random()}`;
-const API_URL = 'https://es8-demo-srv.appspot.com/task-manager';
 const TASKS_STORE_KEY = 'tasks-store-key';
 
-const api = new Api(API_URL, AUTHORIZATION);
+const api = new MockApi();
 const store = new Store({key: TASKS_STORE_KEY, storage: localStorage});
 export const provider = new Provider({api, store, generateId: () => String(Date.now())});
 
